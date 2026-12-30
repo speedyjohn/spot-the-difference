@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spot the Difference</title>
+    <meta
+      name="description"
+      content="Turn any photo into a find the differences puzzle, to play or to print."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231a1512' d='M2 7h13v18H2zM17 7h13v18H17z'/%3E%3Ccircle cx='24' cy='16' r='4.5' fill='none' stroke='%23f0ece2' stroke-width='2'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>Spot the Difference</h1>
+      <a href="https://github.com/speedyjohn/spot-the-difference">Source</a>
+    </header>
+
+    <main>
+      <div class="lead">
+        <h2 id="headline" aria-live="polite">Setting the page.</h2>
+        <div class="figures">
+          <span id="score"></span>
+          <div class="zoom" role="group" aria-label="Zoom both pictures">
+            <button id="zoom-out" type="button" aria-label="Zoom out" disabled>&minus;</button>
+            <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+      </div>
+      <p id="message" role="alert"></p>
+
+      <div id="pictures">
+        <figure>
+          <div class="view"></div>
+          <figcaption>The photo</figcaption>
+        </figure>
+        <figure>
+          <div class="view"></div>
+          <figcaption id="caption">The same photo, changed</figcaption>
+        </figure>
+      </div>
+
+      <div id="desk">
+        <section aria-labelledby="photo-title">
+          <h3 id="photo-title">Photo</h3>
+          <button id="open" type="button" class="primary">Open your photo</button>
+          <div id="examples" role="group" aria-label="Example photos"></div>
+        </section>
+
+        <section aria-labelledby="puzzle-title">
+          <h3 id="puzzle-title">Puzzle</h3>
+          <label class="row">
+            <span>Differences</span>
+            <input id="count" type="range" min="1" max="10" value="7" />
+            <output id="count-value" for="count">7</output>
+          </label>
+          <label class="row">
+            <span>Difficulty</span>
+            <select id="level">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
+          <label class="row"><span>Black and white</span><input id="mono" type="checkbox" /></label>
+          <button id="again" type="button">New differences</button>
+        </section>
+
+        <section aria-labelledby="help-title">
+          <h3 id="help-title">Stuck?</h3>
+          <div class="pair">
+            <button id="hint" type="button">Hint</button>
+            <button id="reveal" type="button" aria-expanded="false" aria-controls="answers">
+              Show answers
+            </button>
+          </div>
+          <ol id="answers" hidden></ol>
+          <p id="tips">
+            Tap a difference in either picture. From the keyboard, tab to a picture, move with the arrows and
+            press Enter.
+          </p>
+        </section>
+
+        <section aria-labelledby="paper-title">
+          <h3 id="paper-title">On paper</h3>
+          <div class="pair">
+            <button id="print" type="button">Print</button>
+            <button id="save" type="button">Save as picture</button>
+          </div>
+          <p>One page with both pictures. The answers are at the bottom, upside down.</p>
+        </section>
+      </div>
+    </main>
+
+    <img id="sheet" alt="" />
+    <input id="file" type="file" accept="image/*" hidden />
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
